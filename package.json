@@ -1,0 +1,12 @@
+{
+  "name": "typewriter",
+  "version": "1.0.0",
+  "description": "A tranquil, minimalist typewriter web app for distraction-free writing.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["typewriter", "writing", "minimalist", "distraction-free", "markdown"],
+  "author": "",
+  "license": "MIT"
+}

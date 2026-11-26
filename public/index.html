@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" data-theme="candlelight" data-font="courier-prime">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typewriter</title>
+    <meta
+      name="description"
+      content="A tranquil, minimalist typewriter web app for distraction-free writing."
+    />
+
+    <!-- Gentle Typography from Google Fonts with fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css?v=3" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%3E%3Ctext y=%2226%22 font-size=%2224%22%3E%E2%9C%8E%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <!-- Ambient light atmosphere vignette -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Main Application Container -->
+    <div class="app-layout" id="appLayout">
+      <!-- Top Minimalist Chrome -->
+      <header class="app-header" id="appHeader">
+        <div class="header-left">
+          <button
+            id="btnToggleDrawer"
+            class="icon-btn"
+            title="Saved Documents"
+            aria-label="Open documents drawer"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 6h16M4 12h10M4 18h16" />
+            </svg>
+          </button>
+
+          <div class="doc-title-wrapper">
+            <input
+              type="text"
+              id="docTitleInput"
+              class="doc-title-input"
+              value="Welcome to Typewriter"
+              spellcheck="false"
+              placeholder="Untitled Story..."
+              title="Click to rename document"
+            />
+            <span class="file-ext-badge" id="fileExtBadge">.md</span>
+          </div>
+        </div>
+
+        <div class="header-center">
+          <div
+            class="save-status"
+            id="saveStatus"
+            title="Saved on your computer"
+          >
+            <span class="status-dot"></span>
+            <span class="status-text">All changes saved</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Font Selection -->
+          <div class="control-group">
+            <button
+              id="btnFontPicker"
+              class="text-btn"
+              title="Choose Font"
+              aria-haspopup="true"
+            >
+              <span id="activeFontLabel" />
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="dropdown-menu" id="fontDropdown">
+              <button class="dropdown-item" data-font="jetbrains">
+                <span class="item-title font-preview-jetbrains"
+                  >JetBrains Mono</span
+                >
+                <span class="item-sub">Crisp, Quiet Studio Monospace</span>
+              </button>
+              <button class="dropdown-item active" data-font="courier-prime">
+                <span class="item-title font-preview-courier"
+                  >Courier Prime</span
+                >
+                <span class="item-sub">Classic Screenplay Monospace</span>
+              </button>
+              <button class="dropdown-item" data-font="special-elite">
+                <span class="item-title font-preview-special"
+                  >Special Elite</span
+                >
+                <span class="item-sub">Mechanical Vintage Typewriter</span>
+              </button>
+              <button class="dropdown-item" data-font="cormorant">
+                <span class="item-title font-preview-cormorant"
+                  >Cormorant Garamond</span
+                >
+                <span class="item-sub">Poetic, Serene Book Serif</span>
+              </button>
+              <button class="dropdown-item" data-font="lora">
+                <span class="item-title font-preview-lora">Lora</span>
+                <span class="item-sub">Gentle Contemporary Serif</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Theme Selection -->
+          <div class="control-group">
+            <button
+              id="btnThemePicker"
+              class="icon-btn"
+              title="Change Lighting Atmosphere"
+              aria-haspopup="true"
+              aria-label="Lighting atmosphere"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="5" />
+                <path
+                  d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                />
+              </svg>
+            </button>
+            <div class="dropdown-menu theme-menu" id="themeDropdown">
+              <div class="menu-label">Atmosphere</div>
+              <button class="theme-option active" data-theme="candlelight">
+                <span class="theme-swatch swatch-candlelight"></span>
+                <span>Candlelight</span>
+              </button>
+              <button class="theme-option" data-theme="midnight">
+                <span class="theme-swatch swatch-midnight"></span>
+                <span>Midnight Study</span>
+              </button>
+              <button class="theme-option" data-theme="fog">
+                <span class="theme-swatch swatch-fog"></span>
+                <span>Morning Fog</span>
+              </button>
+              <button class="theme-option" data-theme="forest">
+                <span class="theme-swatch swatch-forest"></span>
+                <span>Forest Moss</span>
+              </button>
+              <button class="theme-option" data-theme="clean">
+                <span class="theme-swatch swatch-clean"></span>
+                <span>Pure Ivory</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Black Letter Mode  -->
+          <button
+            id="btnBlackLetterMode"
+            class="icon-btn"
+            title="Black Letter (Alt+L)"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12c5.4-8 12.6-8 18 0-5.4 8-12.6 8-18 0z" />
+              <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+            </svg>
+          </button>
+
+          <!-- Mechanical Sound Toggle -->
+          <button
+            id="btnSoundToggle"
+            class="icon-btn"
+            title="Tactile Keystroke Sounds (Muted)"
+            aria-pressed="false"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="sound-icon-off"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="sound-icon-on"
+              style="display: none"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
+
+          <!-- Export Menu -->
+          <div class="control-group">
+            <button
+              id="btnExportMenu"
+              class="icon-btn"
+              title="Export or Save as..."
+              aria-haspopup="true"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </button>
+            <div class="dropdown-menu right-aligned" id="exportDropdown">
+              <button class="dropdown-item" id="btnDownloadMd">
+                <span class="item-title">Download Markdown (.md)</span>
+                <span class="item-sub">Saved to Downloads folder</span>
+              </button>
+              <button class="dropdown-item" id="btnDownloadTxt">
+                <span class="item-title">Download Plain Text (.txt)</span>
+                <span class="item-sub">Pure unformatted text</span>
+              </button>
+              <button class="dropdown-item" id="btnCopyAll">
+                <span class="item-title">Copy Full Document</span>
+                <span class="item-sub">Copies text to clipboard</span>
+              </button>
+              <button class="dropdown-item" id="btnPrint">
+                <span class="item-title">Print / Save as PDF</span>
+                <span class="item-sub">Clean distraction-free page</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Zen / Focus Mode -->
+          <button
+            id="btnZenMode"
+            class="icon-btn"
+            title="Zen Focus Mode (F11 or Esc to exit)"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
+              />
+            </svg>
+          </button>
+
+          <!-- New Document Button -->
+          <button
+            id="btnNewDoc"
+            class="primary-btn"
+            title="Create New Document"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>New</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace (Paper Carriage) -->
+      <main class="writing-arena" id="writingArena">
+        <div class="paper-sheet" id="paperSheet">
+          <!-- Visual margin guides for authentic typewriter feel -->
+          <div class="paper-ruler" aria-hidden="true"></div>
+
+          <textarea
+            id="editor"
+            class="typewriter-editor"
+            placeholder="Start typing your story..."
+            spellcheck="true"
+            autofocus
+            aria-label="Typewriter page"
+          ></textarea>
+        </div>
+      </main>
+
+      <!-- Subtle Footer Bar -->
+      <footer class="app-footer" id="appFooter">
+        <div class="footer-left">
+          <span class="disk-location-hint" id="diskLocationHint"
+            >Saved to local disk in /documents</span
+          >
+        </div>
+        <div class="footer-right">
+          <span id="wordCount">0 words</span>
+          <span class="separator">·</span>
+          <span id="charCount">0 characters</span>
+          <span class="separator">·</span>
+          <span id="readTime">0 min read</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Documents Drawer / Shelf -->
+    <aside class="documents-drawer" id="docDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="drawer-title-row">
+          <h3>Saved Documents</h3>
+          <button
+            id="btnCloseDrawer"
+            class="icon-btn"
+            aria-label="Close drawer"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="drawer-actions">
+          <input
+            type="text"
+            id="drawerSearch"
+            class="drawer-search"
+            placeholder="Filter documents..."
+          />
+          <button id="btnDrawerNew" class="primary-btn sm-btn">
+            <span>+ New File</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-body">
+        <ul class="doc-list" id="docList">
+          <!-- Populated via JavaScript -->
+        </ul>
+        <div
+          class="drawer-empty-state"
+          id="drawerEmptyState"
+          style="display: none"
+        >
+          No documents found. Start writing above!
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <span class="drawer-hint">Files are stored permanently in:</span>
+        <code id="folderPathDisplay">./documents/</code>
+      </div>
+    </aside>
+
+    <!-- Drawer Backdrop Overlay -->
+    <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+
+    <!-- Zen Mode Floating Return Banner -->
+    <div class="zen-exit-banner" id="zenExitBanner">
+      <span>Press <kbd>Esc</kbd> or click here to leave Zen mode</span>
+    </div>
+
+    <script src="app.js?v=5"></script>
+  </body>
+</html>
