@@ -74,3 +74,9 @@ typewriter/
 ├── server.js                   # Lightweight zero-dependency HTTP server & REST API
 └── package.json
 ```
+
+---
+
+## License
+
+[Apache 2.0](https://github.com/naouuud/typewriter?tab=Apache-2.0-1-ov-file)
