@@ -33,7 +33,7 @@ Enjoy!
 
 ## 🚀 Quick Start
 
-From the `/home/ndlinux/typewriter` directory:
+From the `/typewriter` directory:
 
 ```bash
 npm start
